@@ -1,0 +1,123 @@
+<h1 id="md2pdf" data-source-line="5">md2pdf<a class="heading-anchor no-print" aria-label="Link to this heading" href="#md2pdf"><span class="anchor-icon" aria-hidden="true">#</span></a></h1>
+<p data-source-line="7">Awesome <strong>Markdown to PDF</strong>, fully offline. This document is a live demo of the supported syntax — edit anything on the left and watch the preview update.</p>
+<nav class="inline-toc"><p class="inline-toc__title">In this document</p><ul>
+<li>
+<p><a href="#md2pdf">md2pdf</a></p>
+<ul>
+<li><a href="#how-to-use">How to use</a></li>
+<li><a href="#github-flavored-markdown">GitHub Flavored Markdown</a></li>
+<li><a href="#alerts">Alerts</a></li>
+<li><a href="#math-katex">Math (KaTeX)</a></li>
+<li><a href="#diagrams-mermaid">Diagrams (Mermaid)</a></li>
+<li><a href="#extended-syntax">Extended syntax</a></li>
+<li><a href="#directives">Directives</a></li>
+<li><a href="#raw-html">Raw HTML</a></li>
+<li><a href="#images">Images</a></li>
+<li><a href="#page-breaks">Page breaks</a></li>
+<li><a href="#code">Code</a></li>
+</ul>
+</li>
+</ul></nav>
+<h2 id="how-to-use" data-source-line="11">How to use<a class="heading-anchor no-print" aria-label="Link to this heading" href="#how-to-use"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<ol data-source-line="13">
+<li data-source-line="13">Click <strong>Choose</strong> (or drag a <code>.md</code> file anywhere) to load a document.</li>
+<li data-source-line="14">Edit in the editor on the left.</li>
+<li data-source-line="15">Click <strong>Export</strong> to print to PDF or download HTML/Markdown.</li>
+<li data-source-line="16">In the print dialog pick <strong>Save as PDF</strong>. Chrome is recommended.</li>
+</ol>
+<p data-source-line="18">The YAML front matter above sets the document <code>title</code>, which becomes the PDF title and the downloaded file name.</p>
+<h2 id="github-flavored-markdown" data-source-line="20">GitHub Flavored Markdown<a class="heading-anchor no-print" aria-label="Link to this heading" href="#github-flavored-markdown"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table data-source-line="22"><thead><tr><th>Feature</th><th>Supported</th></tr></thead><tbody><tr><td>Tables</td><td>yes</td></tr><tr><td>Tasks</td><td>yes</td></tr><tr><td>Math</td><td>yes</td></tr></tbody></table>
+<ul class="contains-task-list" data-source-line="28">
+<li class="task-list-item" data-source-line="28"><input disabled="" type="checkbox" checked=""> Tables, task lists, <del>strikethrough</del></li>
+<li class="task-list-item" data-source-line="29"><input disabled="" type="checkbox" checked=""> Autolinks like <a href="https://github.com/overklassniy/md2pdf" rel="noopener noreferrer" target="_blank">https://github.com/overklassniy/md2pdf</a></li>
+<li class="task-list-item" data-source-line="30"><input disabled="" type="checkbox"> Your own document</li>
+</ul>
+<p data-source-line="32">Footnotes work too — like this one.<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></p>
+<h2 id="alerts" data-source-line="36">Alerts<a class="heading-anchor no-print" aria-label="Link to this heading" href="#alerts"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<div class="markdown-alert markdown-alert-note" dir="auto" data-source-line="38">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p data-source-line="38">Highlights information that readers should not skim past.</p>
+</div>
+<div class="markdown-alert markdown-alert-warning" dir="auto" data-source-line="41">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
+<p data-source-line="41">Critical content demanding immediate attention.</p>
+</div>
+<div class="markdown-alert markdown-alert-caution" dir="auto" data-source-line="44">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Careful here</p>
+<p data-source-line="44">A quoted string after the marker sets a custom alert title.</p>
+</div>
+<h2 id="math-katex" data-source-line="47">Math (KaTeX)<a class="heading-anchor no-print" aria-label="Link to this heading" href="#math-katex"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<p data-source-line="49">Inline math like <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E = mc^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.0576em;">E</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.8141em;"></span><span class="mord mathnormal">m</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8141em;"><span style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>, and display math:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 2.2764em; vertical-align: -0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.5904em;"><span style="top: -2.314em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">a</span></span></span><span style="top: -3.23em;"><span class="pstrut" style="height: 3em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span style="top: -3.677em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord">−</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.9134em;"><span class="svg-align" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord" style="padding-left: 0.833em;"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.7401em;"><span style="top: -2.989em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mord">4</span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span></span></span><span style="top: -2.8734em;"><span class="pstrut" style="height: 3em;"></span><span class="hide-tail" style="min-width: 0.853em; height: 1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.1266em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<h2 id="diagrams-mermaid" data-source-line="55">Diagrams (Mermaid)<a class="heading-anchor no-print" aria-label="Link to this heading" href="#diagrams-mermaid"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<div class="mermaid"><svg xmlns="http://www.w3.org/2000/svg" id="md2pdf-mermaid-kqtawb" class="mermaid mermaid-flowchart" viewBox="0 0 867 183" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="max-width:867px;--_ff:var(--mermaid-fontFamily,Arimo, Arial, &quot;Liberation Sans&quot;, Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,14px);--_mb:var(--mermaid-mainBkg,#f0f1fe);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,#6a6fdc);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.217316)*1e9,1) 0 0 / 1) srgb calc(1 + -0.878431*r) calc(1 + -0.866667*r) calc(1 + -0.74902*r)));--_sw:var(--mermaid-strokeWidth,2px);--_l:var(--mermaid-lineColor,#1f2240);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_ds:var(--mermaid-dropShadow,drop-shadow(4px 4px 0 rgb(0 0 0 / 0.06)));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--_bg));--_bg:var(--mermaid-background,#ffffff);--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.256249)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.121569*g) calc(1 + -1*r + 0.133333*g) calc(1 + -1*r + 0.25098*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A>B"><path d="M160,91.05L196.5,91.05" fill="none"></path><path class="marker" d="M206,91.05L195.5,97.44L195.5,84.66Z" fill="var(--_ah)" stroke="none"></path></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_C_0" data-ast="e:B>C"><path d="M362,91.05L399.91,91.05" fill="none"></path><path class="marker" d="M409.41,91.05L398.91,97.44L398.91,84.66Z" fill="var(--_ah)" stroke="none"></path></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C>D"><path d="M533.05,46L692.84,46" fill="none"></path><path class="marker" d="M702.34,46L691.84,52.39L691.84,39.61Z" fill="var(--_ah)" stroke="none"></path></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_E_0" data-ast="e:C>E"><path d="M533.05,136.1L692.84,136.1" fill="none"></path><path class="marker" d="M702.34,136.1L691.84,142.49L691.84,129.71Z" fill="var(--_ah)" stroke="none"></path></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_C_D_0"><rect x="616.33" y="33.95" width="44.78" height="24.1" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"></rect><text fill="var(--_fel)" x="638.72" y="50.62" text-anchor="middle">Print</text></g><g class="edgeLabel" data-id="L_C_E_0"><rect x="599.6" y="124.05" width="78.24" height="24.1" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"></rect><text fill="var(--_fel)" x="638.72" y="140.72" text-anchor="middle">Download</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(84,91.05)"><rect x="-76" y="-20.05" width="152" height="40.1" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)" filter="var(--_ds)"></rect><text x="0" y="4.62" text-anchor="middle">Markdown</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(286,91.05)"><rect x="-76" y="-20.05" width="152" height="40.1" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)" filter="var(--_ds)"></rect><text x="0" y="4.62" text-anchor="middle">Preview</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(495.05,91.05)"><path d="M-2.83,-80.22Q0,-83.05 2.83,-80.22L80.22,-2.83Q83.05,0 80.22,2.83L2.83,80.22Q0,83.05 -2.83,80.22L-80.22,2.83Q-83.05,0 -80.22,-2.83Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)" filter="var(--_ds)"></path><text x="0" y="4.62" text-anchor="middle">Export</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(782.34,46)"><rect x="-76" y="-20.05" width="152" height="40.1" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)" filter="var(--_ds)"></rect><text x="0" y="4.62" text-anchor="middle">PDF</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(782.34,136.1)"><rect x="-76" y="-20.05" width="152" height="40.1" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)" filter="var(--_ds)"></rect><text x="0" y="4.62" text-anchor="middle">HTML</text></g></g></svg></div>
+<h2 id="extended-syntax" data-source-line="65">Extended syntax<a class="heading-anchor no-print" aria-label="Link to this heading" href="#extended-syntax"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<p data-source-line="67"><mark class="flexible-marker flexible-marker-default">Highlighted text</mark>, H<sub>2</sub>O, E = mc<sup>2</sup>, and emoji 🚀 🎉</p>
+<dl data-source-line="69">
+<dt>Term</dt>
+<dd>Definition lists work as well.
+</dd>
+</dl>
+<h2 id="directives" data-source-line="72">Directives<a class="heading-anchor no-print" aria-label="Link to this heading" href="#directives"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<div class="directive directive--note" data-source-line="74"><p data-source-line="75">A <code>:::note</code> container rendered as a callout block.</p></div>
+<div class="directive directive--tip" data-source-line="78"><p class="directive-title" data-source-line="78">Custom title</p><p data-source-line="79">Labels in square brackets set the callout title.</p></div>
+<h2 id="raw-html" data-source-line="82">Raw HTML<a class="heading-anchor no-print" aria-label="Link to this heading" href="#raw-html"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<p data-source-line="84">You can still use <span style="color: rgb(9, 132, 227);">inline HTML</span> when you need it.</p>
+<blockquote data-source-line="86">Hey, I'm in a blockquote!</blockquote>
+<h2 id="images" data-source-line="88">Images<a class="heading-anchor no-print" aria-label="Link to this heading" href="#images"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<p data-source-line="90">Paste an image from the clipboard (Ctrl+V) or drop an image file anywhere — it is embedded as a base64 data URI, so the exported PDF and HTML stay self-contained and work offline. The usual <code>![alt](src)</code> syntax works too, and inline <code>&lt;img&gt;</code> lets you set a size:</p>
+<p data-source-line="92"><img alt="md2pdf badge" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTYiIGZpbGw9IiNkMTI0MmYiLz48dGV4dCB4PSI0OCIgeT0iNjAiIGZvbnQtc2l6ZT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5tZDwvdGV4dD48L3N2Zz4="></p>
+<img width="48" alt="md2pdf badge" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTYiIGZpbGw9IiNkMTI0MmYiLz48dGV4dCB4PSI0OCIgeT0iNjAiIGZvbnQtc2l6ZT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj5tZDwvdGV4dD48L3N2Zz4=">
+<p data-source-line="96">Remote URLs (<code>![alt](https://…)</code>) render as well, but need a network connection — the app itself runs fully offline.</p>
+<h2 id="page-breaks" data-source-line="98">Page breaks<a class="heading-anchor no-print" aria-label="Link to this heading" href="#page-breaks"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<p data-source-line="100">The paragraph after this section starts on a fresh PDF page.</p>
+<div class="page-break" data-source-line="102"></div>
+<h2 id="code" data-source-line="104">Code<a class="heading-anchor no-print" aria-label="Link to this heading" href="#code"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<pre data-source-line="106"><code class="hljs language-javascript"><span class="hljs-comment">// index.js</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">hello</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">'World!'</span>);
+}
+<span class="hljs-title function_">hello</span>();
+</code></pre>
+<hr data-source-line="114">
+<p data-source-line="116"><em>Made with md2pdf — print me!</em></p>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes<a class="heading-anchor no-print" aria-label="Link to this heading" href="#footnote-label"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<ol>
+<li id="user-content-fn-1" data-source-line="34">
+<p data-source-line="34">Rendered at the bottom of the document, GitHub style. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref"><svg class="footnote-back-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5 3 7l3.5 3.5"></path><path d="M3 7h7a3 3 0 0 1 3 3v2"></path></svg></a></p>
+</li>
+</ol>
+</section>

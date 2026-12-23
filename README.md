@@ -1,15 +1,62 @@
-# md2pdf-core
+# @overklassniy/md2pdf-core
 
-Isomorphic shared core for the md2pdf platform (`@md2pdf/core`): the Markdown
-dialect (remark/rehype plugins), HTML document assembly, page CSS builders,
-and Mermaid rendering shared by `md2pdf-web` and `md2pdf-cli` through git-tag
-semver dependencies.
+Isomorphic shared core for the md2pdf platform: the Markdown dialect
+(remark/rehype plugin chains), standalone HTML rendering, page CSS builders
+and Mermaid diagram rendering consumed by `md2pdf-web` and `md2pdf-cli`
+through git-tag semver dependencies.
 
-## Status
+The package ships TypeScript sources directly (`exports` point at `src/*.ts`)
+so consumers compile it with their own toolchain — Vite for the web app,
+`tsx`/`tsup` for the CLI.
 
-Scaffold stage — implementation follows the platform megaplan. Planned layout:
-`src/index.ts` (isomorphic API), `src/node.ts` (Node-only API), `src/pipeline/`,
-`src/plugins/`, `src/render/`, `src/css/`, `src/page/`, `tests/`.
+## Layout
+
+- `src/index.ts` — isomorphic entry point: pipeline, plugins, meta helpers,
+  page settings/CSS builders, `renderMarkdown`, `buildStandaloneHtmlDocument`.
+  No `node:*` imports, no DOM APIs, no React.
+- `src/node.ts` — Node-only entry (`@overklassniy/md2pdf-core/node`):
+  filesystem resolution of vendor CSS and KaTeX font embedding.
+- `src/css/` — authored document stylesheet plus font URL utilities.
+- `src/page/` — page setup model and `@page` CSS builders (browser/paged.js
+  and WeasyPrint variants).
+- `src/plugins/` — local remark/rehype plugins implementing the dialect.
+- `src/render/` — standalone markdown → HTML rendering and DOM-parity
+  transforms replicating react-markdown's output.
+- `tests/` — golden DOM-parity suite against HTML recorded from the web
+  preview, plus unit tests.
+
+## Usage
+
+```ts
+import {
+  renderMarkdown,
+  buildStandaloneHtmlDocument,
+} from '@overklassniy/md2pdf-core';
+import {
+  getDocumentCss,
+  embedKatexFonts,
+} from '@overklassniy/md2pdf-core/node';
+
+const { html, title, lang, diagnostics } = await renderMarkdown(source);
+const document = buildStandaloneHtmlDocument({
+  title,
+  bodyHtml: html,
+  cssText: embedKatexFonts(getDocumentCss()).css,
+  lang,
+});
+```
+
+## Golden parity
+
+`tests/fixtures/golden/*.html` was recorded from the md2pdf-web preview
+(jsdom DOM). `tests/golden.test.ts` re-renders every fixture through
+`renderMarkdown` and compares normalized hast trees, so any drift between
+the two pipelines fails CI. Regenerate web goldens with `GOLDEN_UPDATE=1`
+inside md2pdf-web, then copy them here.
+
+`pnpm-workspace.yaml` pins the whole unified/remark/rehype subgraph to the
+exact versions md2pdf-web resolves — `^` ranges float to newer minors and
+silently change output. Bump pins deliberately, with regenerated goldens.
 
 ## License
 

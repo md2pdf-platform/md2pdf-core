@@ -1,0 +1,43 @@
+<h1 id="edge-cases" data-source-line="1">Edge Cases<a class="heading-anchor no-print" aria-label="Link to this heading" href="#edge-cases"><span class="anchor-icon" aria-hidden="true">#</span></a></h1>
+<p data-source-line="3">Alert edge: marker with =mark= inside title stays literal:</p>
+<div class="markdown-alert markdown-alert-note" dir="auto" data-source-line="5">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>has =mark= inside</p>
+<p data-source-line="5">This whole quote stays a quote? No — markup chars inside the quoted
+title are fine (= is not markup); only <code>*</code>, <code>`</code> etc. break it.</p>
+</div>
+<p data-source-line="9">Directives in odd spots:</p>
+<div class="directive directive--deep" data-source-line="11"><div class="directive directive--deeper" data-source-line="12"><div class="directive directive--leaf-body" data-source-line="13"><p data-source-line="14">content</p></div></div></div>
+<p data-source-line="17">::::</p>
+<p data-source-line="19">Unclosed directive eats the rest — do not put content after it in real docs.
+This line is inside the unclosed container if the above were unclosed;
+here all containers are properly closed.</p>
+<p data-source-line="23">Math edge: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>b<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> inline display.</p>
+<p data-source-line="25">Escapes: *not em* [not link] \ backslash.</p>
+<p data-source-line="27">Entity: &amp; &lt; © ©</p>
+<h2 id="setext-heading" data-source-line="29">Setext heading<a class="heading-anchor no-print" aria-label="Link to this heading" href="#setext-heading"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
+<h1 id="another-one" data-source-line="32">Another one<a class="heading-anchor no-print" aria-label="Link to this heading" href="#another-one"><span class="anchor-icon" aria-hidden="true">#</span></a></h1>
+<div class="markdown-alert markdown-alert-tip" dir="auto" data-source-line="35">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p data-source-line="35"></p>
+<blockquote data-source-line="36">
+<p data-source-line="36">nested quote inside alert</p>
+</blockquote>
+</div>
+<p data-source-line="38">A plain blockquote stays a quote:</p>
+<blockquote data-source-line="40">
+<p data-source-line="40">just quoted text
+spanning two lines</p>
+</blockquote>
+<ul data-source-line="43">
+<li data-source-line="43">item with <sup>sup</sup> and <sub>sub</sub> and <mark class="flexible-marker flexible-marker-default">mark</mark>
+<ul data-source-line="44">
+<li data-source-line="44">nested item</li>
+</ul>
+</li>
+</ul>
+<ol data-source-line="46">
+<li data-source-line="46">ordered paren</li>
+<li data-source-line="47">second</li>
+</ol>
+<hr data-source-line="49">
+<p data-source-line="51">Final paragraph with 😄 emoji and 💯.</p>

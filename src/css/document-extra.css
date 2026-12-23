@@ -1,0 +1,245 @@
+/*
+ * Document styles layered on top of github-markdown-css.
+ *
+ * Single source for the authored rules the md2pdf dialect needs: mermaid
+ * diagrams, directives, mark highlight, inline TOC, KaTeX scrolling,
+ * heading anchors, footnote icons, and print fragmentation rules.
+ *
+ * Every selector is scoped to .markdown-body — the class shared by the web
+ * preview, the standalone HTML export and CLI output — so the same file
+ * serves screen preview, browser print and WeasyPrint.
+ */
+
+/* Preview-specific styles layered on top of github-markdown-css.
+ * Covers features the GitHub stylesheet does not know about:
+ * mermaid diagrams, directives, mark highlight, TOC, KaTeX scrolling. */
+.markdown-body .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.markdown-body .mermaid svg {
+  max-width: 100%;
+}
+
+.markdown-body .mermaid--error {
+  display: block;
+  border: 1px solid #d1242f;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.markdown-body .mermaid--error pre {
+  margin-bottom: 4px;
+}
+
+.markdown-body .mermaid--error .mermaid--error-message {
+  color: #d1242f;
+  font-size: 0.85em;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* Custom :::name containers. Visual language follows GitHub alerts. */
+.markdown-body .directive {
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  border-left: 4px solid #d0d7de;
+  background-color: #f6f8fa;
+  border-radius: 0 6px 6px 0;
+}
+
+.markdown-body .directive > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body .directive--note {
+  border-left-color: #0969da;
+}
+
+.markdown-body .directive--tip {
+  border-left-color: #1a7f37;
+}
+
+.markdown-body .directive--important {
+  border-left-color: #8250df;
+}
+
+.markdown-body .directive--warning {
+  border-left-color: #9a6700;
+}
+
+.markdown-body .directive--caution {
+  border-left-color: #d1242f;
+}
+
+.markdown-body .directive-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.markdown-body mark {
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.markdown-body .inline-toc {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.markdown-body .inline-toc ul {
+  margin-bottom: 0;
+}
+
+.markdown-body .inline-toc__title {
+  font-weight: 600;
+  font-size: 0.85em;
+  color: #57606a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 4px;
+}
+
+/* Wide formulas must stay readable instead of overflowing the page. */
+.markdown-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+/* Wide tables overflow narrow viewports; let them scroll horizontally.
+ * Screen-scoped so the print path keeps normal table layout. */
+@media screen and (max-width: 767.98px) {
+  .markdown-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Heading anchor links appear on hover, like on github.com. The class is
+ * .heading-anchor — not .anchor — so github-markdown-css float/margin
+ * rules never indent the heading text. */
+.markdown-body h1 .heading-anchor,
+.markdown-body h2 .heading-anchor,
+.markdown-body h3 .heading-anchor,
+.markdown-body h4 .heading-anchor,
+.markdown-body h5 .heading-anchor,
+.markdown-body h6 .heading-anchor {
+  margin-left: 6px;
+  text-decoration: none;
+  opacity: 0;
+  font-size: 0.8em;
+}
+
+/* Touch devices have no hover; keep anchors visible but quiet. */
+@media (hover: none) {
+  .markdown-body h1 .heading-anchor,
+  .markdown-body h2 .heading-anchor,
+  .markdown-body h3 .heading-anchor,
+  .markdown-body h4 .heading-anchor,
+  .markdown-body h5 .heading-anchor,
+  .markdown-body h6 .heading-anchor {
+    opacity: 0.4;
+  }
+}
+
+.markdown-body h1:hover .heading-anchor,
+.markdown-body h2:hover .heading-anchor,
+.markdown-body h3:hover .heading-anchor,
+.markdown-body h4:hover .heading-anchor,
+.markdown-body h5:hover .heading-anchor,
+.markdown-body h6:hover .heading-anchor {
+  opacity: 0.6;
+}
+
+/* Inline SVG backreference icon, aligned to the text baseline. */
+.markdown-body .data-footnote-backref .footnote-back-icon {
+  vertical-align: -0.15em;
+}
+
+/*
+ * Fragmentation rules are intentionally NOT wrapped in @media print:
+ * paged.js paginates in screen context and must see them too, and they are
+ * harmless during normal screen rendering.
+ */
+
+/* Chrome strips element backgrounds when printing unless the author opts
+ * out; keep code blocks, inline code, marks, alert borders and table
+ * headers colored. */
+.markdown-body,
+.markdown-body * {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* `pre` is intentionally absent: a code block taller than a page must be
+ * allowed to fragment, otherwise it is clipped in the PDF output. `table` is
+ * absent for the same reason: a table that does not fit in the remaining
+ * space would be pushed whole to the next page, leaving a large gap. Tables
+ * fragment between rows instead, and browsers repeat thead on each page. */
+.markdown-body img,
+.markdown-body blockquote,
+.markdown-body .katex-display,
+.markdown-body .mermaid,
+.markdown-body .directive,
+.markdown-body .markdown-alert,
+.markdown-body details {
+  break-inside: avoid;
+}
+
+/* Rows stay atomic so a table never splits mid-row. */
+.markdown-body tr {
+  break-inside: avoid;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  break-after: avoid;
+}
+
+.markdown-body .page-break {
+  break-after: page;
+}
+
+@media screen {
+  /* On screen a page break marker is shown as a dashed rule so authors can
+   * see where the PDF will split. */
+  .markdown-body .page-break {
+    border-top: 1px dashed #d0d7de;
+    margin: 24px 0;
+    position: relative;
+    height: 0;
+  }
+
+  .markdown-body .page-break::after {
+    content: 'Page break';
+    position: absolute;
+    top: -0.7em;
+    left: 0;
+    font-size: 0.7em;
+    color: #57606a;
+    background: #ffffff;
+    padding-right: 6px;
+  }
+}
+
+@media print {
+  .markdown-body .no-print,
+  .markdown-body .no-print * {
+    display: none !important;
+  }
+
+  /* Long code lines would overflow the page horizontally; wrap them. */
+  .markdown-body pre {
+    white-space: pre-wrap;
+  }
+}

@@ -1,0 +1,98 @@
+import type { Mermaid } from 'mermaid';
+
+/**
+ * mermaid configuration shared by every md2pdf renderer.
+ *
+ * `deterministic: true` swaps the canvas measurer for mermaid's built-in
+ * metric tables, which is what makes the generated SVG byte-identical
+ * across machines — a hard requirement for golden output parity between
+ * the browser preview and Node-side rendering.
+ *
+ * Keep in sync with `MERMAID_CONFIG` in md2pdf-web's `MermaidBlock.tsx`
+ * until the web app consumes this constant from the package.
+ */
+export const MERMAID_CONFIG = {
+  startOnLoad: false,
+  securityLevel: 'strict',
+  theme: 'default',
+  deterministic: true,
+} as const;
+
+/**
+ * Stable diagram id derived from the source code.
+ *
+ * mermaid embeds the render id in the root `id` attribute of the SVG, so a
+ * content hash keeps ids deterministic across renders and machines —
+ * sequence counters would make golden comparisons impossible. FNV-1a 32.
+ *
+ * @param code mermaid diagram source.
+ * @returns svg element id safe for repeated and concurrent use.
+ */
+export function diagramId(code: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < code.length; i++) {
+    hash ^= code.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return `md2pdf-mermaid-${(hash >>> 0).toString(36)}`;
+}
+
+/**
+ * Result of a single diagram render. Errors are data, not exceptions:
+ * callers turn them into error blocks and diagnostics.
+ */
+export type MermaidRenderResult =
+  { ok: true; svg: string } | { ok: false; error: string };
+
+let mermaidPromise: Promise<Mermaid> | null = null;
+
+/**
+ * Loads mermaid on first use and returns a dedicated API instance.
+ *
+ * `createMermaid()` yields an object with its own registry and config
+ * snapshot, so concurrent renders never fight over global state and the
+ * caller's own mermaid usage (if any) is unaffected. The dynamic import
+ * keeps the ~2 MB library out of the isomorphic entry's static graph.
+ *
+ * @returns the shared mermaid API instance.
+ */
+async function loadMermaid(): Promise<Mermaid> {
+  mermaidPromise ??= import('mermaid').then((m) => m.createMermaid());
+  return mermaidPromise;
+}
+
+/**
+ * Single-line error text for display.
+ *
+ * mermaid v13 `MermaidError` carries a multi-line code frame in `message`
+ * and a summary in `shortMessage`; generic errors fall back to `message`.
+ *
+ * @param err unknown thrown value.
+ * @returns displayable error message.
+ */
+export function mermaidErrorMessage(err: unknown): string {
+  if (err instanceof Error) {
+    const short = (err as { shortMessage?: unknown }).shortMessage;
+    return typeof short === 'string' && short ? short : err.message;
+  }
+  return String(err);
+}
+
+/**
+ * Renders one mermaid diagram to an SVG string.
+ *
+ * @param code mermaid diagram source (the fenced block content).
+ * @returns the SVG markup, or a displayable error — never throws.
+ */
+export async function renderMermaidSvg(
+  code: string,
+): Promise<MermaidRenderResult> {
+  try {
+    const mermaid = await loadMermaid();
+    mermaid.initialize(MERMAID_CONFIG);
+    const { svg } = await mermaid.render(diagramId(code), code);
+    return { ok: true, svg };
+  } catch (err) {
+    return { ok: false, error: mermaidErrorMessage(err) };
+  }
+}
