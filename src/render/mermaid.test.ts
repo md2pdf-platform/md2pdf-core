@@ -59,4 +59,23 @@ describe('renderMermaidSvg', () => {
       expect(result.error.length).toBeGreaterThan(0);
     }
   }, 60000);
+
+  it('renders gantt identically regardless of the ambient timezone', async () => {
+    const code = 'gantt\n  title T\n  section S\n  Task :a, 2024-01-01, 30d';
+    const before = process.env.TZ;
+    try {
+      const svgs: string[] = [];
+      for (const tz of ['Europe/Moscow', 'America/New_York', 'UTC']) {
+        process.env.TZ = tz;
+        const result = await renderMermaidSvg(code);
+        expect(result.ok).toBe(true);
+        if (result.ok) svgs.push(result.svg);
+      }
+      expect(svgs[1]).toBe(svgs[0]);
+      expect(svgs[2]).toBe(svgs[0]);
+    } finally {
+      if (before === undefined) delete process.env.TZ;
+      else process.env.TZ = before;
+    }
+  }, 60000);
 });

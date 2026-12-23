@@ -62,6 +62,32 @@ async function loadMermaid(): Promise<Mermaid> {
 }
 
 /**
+ * Runs `fn` with the process timezone pinned to UTC.
+ *
+ * mermaid's date-aware diagrams (gantt) resolve calendar dates through
+ * local-time `Date` APIs, so `deterministic: true` alone does not make
+ * their SVG identical across machines in different timezones. UTC is the
+ * canonical rendering zone for md2pdf documents.
+ *
+ * @param fn async work to run under the pinned timezone.
+ * @returns the result of `fn`.
+ * @remarks In browsers `process.env` does not exist and the pin is
+ * skipped — client-side mermaid keeps the browser timezone, which is an
+ * accepted limitation of DOM-side rendering.
+ */
+function withUtcTimezone<T>(fn: () => Promise<T>): Promise<T> {
+  if (typeof process === 'undefined' || !process.env) return fn();
+  const previous = process.env.TZ;
+  process.env.TZ = 'UTC';
+  return fn().finally(() => {
+    if (previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
+  });
+}
+
+let renderQueue: Promise<void> = Promise.resolve();
+
+/**
  * Single-line error text for display.
  *
  * mermaid v13 `MermaidError` carries a multi-line code frame in `message`
@@ -81,18 +107,40 @@ export function mermaidErrorMessage(err: unknown): string {
 /**
  * Renders one mermaid diagram to an SVG string.
  *
+ * Renders are serialized through a queue: mermaid's layout is CPU-bound
+ * (concurrency buys nothing) and serialization keeps the temporary UTC
+ * timezone pin from leaking into or being restored during a concurrent
+ * render.
+ *
  * @param code mermaid diagram source (the fenced block content).
  * @returns the SVG markup, or a displayable error — never throws.
  */
-export async function renderMermaidSvg(
+export function renderMermaidSvg(
   code: string,
 ): Promise<MermaidRenderResult> {
-  try {
-    const mermaid = await loadMermaid();
-    mermaid.initialize(MERMAID_CONFIG);
-    const { svg } = await mermaid.render(diagramId(code), code);
-    return { ok: true, svg };
-  } catch (err) {
-    return { ok: false, error: mermaidErrorMessage(err) };
-  }
+  const result = renderQueue.then(() => renderOne(code));
+  renderQueue = result.then(
+    () => undefined,
+    () => undefined,
+  );
+  return result;
+}
+
+/**
+ * Single queued render under the UTC timezone pin.
+ *
+ * @param code mermaid diagram source.
+ * @returns the SVG markup, or a displayable error — never throws.
+ */
+async function renderOne(code: string): Promise<MermaidRenderResult> {
+  return withUtcTimezone(async () => {
+    try {
+      const mermaid = await loadMermaid();
+      mermaid.initialize(MERMAID_CONFIG);
+      const { svg } = await mermaid.render(diagramId(code), code);
+      return { ok: true, svg };
+    } catch (err) {
+      return { ok: false, error: mermaidErrorMessage(err) };
+    }
+  });
 }
