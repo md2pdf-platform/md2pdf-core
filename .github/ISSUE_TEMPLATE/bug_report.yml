@@ -1,0 +1,76 @@
+name: Bug Report
+description: Report a defect in the markdown pipeline, rendering, or page CSS
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please fill in the sections below so the
+        issue can be reproduced.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: renderMarkdown drops the footnote section for documents with front matter.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps, including the API entry point used.
+      placeholder: |
+        1. Call renderMarkdown with the input below.
+        2. Inspect result.html for the footnote section.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal Markdown input
+      description: |
+        A minimal Markdown document that triggers the problem. Remove any
+        private content. Leave empty if not applicable.
+      render: markdown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      description: Which part of the package does the bug affect?
+      options:
+        - Markdown pipeline / plugins
+        - HTML rendering (renderMarkdown, standalone document)
+        - Page CSS / @page builders
+        - Mermaid rendering
+        - Node API (/node subpath)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: For example, Node.js 24 on Windows 11, or the consuming app and version.
+      placeholder: Node.js 24, md2pdf-web 1.0.2
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output
+      description: |
+        Any errors, warnings, or diagnostics produced. Leave empty if there
+        is nothing relevant.
+      render: text
+    validations:
+      required: false
