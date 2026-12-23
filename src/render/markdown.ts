@@ -8,7 +8,11 @@ import {
   rehypePluginsBase,
   remarkRehypeOptions,
 } from '../pipeline';
-import { extractFrontMatter, resolveDocumentTitle } from '../meta';
+import {
+  extractFrontMatter,
+  normalizeMarkdownSource,
+  resolveDocumentTitle,
+} from '../meta';
 import { rehypeUrlTransform } from './url-transform';
 import { rehypeRawToText } from './raw-to-text';
 import { rehypeTableDomParity } from './table-parity';
@@ -84,6 +88,7 @@ export async function renderMarkdown(
   options: RenderOptions = {},
 ): Promise<RenderResult> {
   const diagnostics: Diagnostics = [];
+  const normalized = normalizeMarkdownSource(source);
 
   const processor = unified()
     .use(remarkParse)
@@ -103,15 +108,15 @@ export async function renderMarkdown(
     processor.use(rehypeMermaid, diagnostics);
   }
 
-  const file = await processor.use(rehypeStringify).process(source);
+  const file = await processor.use(rehypeStringify).process(normalized);
 
-  const frontMatter = extractFrontMatter(source);
+  const frontMatter = extractFrontMatter(normalized);
   const lang = frontMatter?.lang;
 
   return {
     html: String(file),
     diagnostics,
-    title: resolveDocumentTitle(source),
+    title: resolveDocumentTitle(normalized),
     lang: typeof lang === 'string' ? lang : undefined,
   };
 }

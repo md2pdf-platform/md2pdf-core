@@ -1,4 +1,5 @@
 import type { Mermaid } from 'mermaid';
+import { normalizeMarkdownSource } from '../meta';
 
 /**
  * mermaid configuration shared by every md2pdf renderer.
@@ -137,7 +138,10 @@ async function renderOne(code: string): Promise<MermaidRenderResult> {
     try {
       const mermaid = await loadMermaid();
       mermaid.initialize(MERMAID_CONFIG);
-      const { svg } = await mermaid.render(diagramId(code), code);
+      // Line endings are normalized so the diagram id hash and the SVG are
+      // identical whether the source document used LF or CRLF.
+      const source = normalizeMarkdownSource(code);
+      const { svg } = await mermaid.render(diagramId(source), source);
       return { ok: true, svg };
     } catch (err) {
       return { ok: false, error: mermaidErrorMessage(err) };

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { extractFrontMatter, resolveDocumentTitle, toFileName } from './meta';
+import {
+  extractFrontMatter,
+  normalizeMarkdownSource,
+  resolveDocumentTitle,
+  toFileName,
+} from './meta';
 
 describe('meta', () => {
   it('parses yaml front matter', () => {
@@ -31,5 +36,10 @@ describe('meta', () => {
   it('sanitizes titles into file names', () => {
     expect(toFileName('My Doc: v1?')).toBe('My-Doc-v1');
     expect(toFileName('///')).toBe('document');
+  });
+
+  it('normalizes CRLF and lone CR to LF', () => {
+    expect(normalizeMarkdownSource('a\r\nb\rc\nd')).toBe('a\nb\nc\nd');
+    expect(normalizeMarkdownSource('a\nb')).toBe('a\nb');
   });
 });

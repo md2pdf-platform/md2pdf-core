@@ -5,6 +5,22 @@ const FENCED_CODE_PATTERN = /`{3,}[\s\S]*?`{3,}|~{3,}[\s\S]*?~{3,}/g;
 const H1_PATTERN = /^#\s+(.+)$/m;
 
 /**
+ * Normalizes markdown source to LF line endings.
+ *
+ * The render pipeline is byte-sensitive: mermaid diagram ids hash the
+ * fenced source verbatim and `\r` survives into text nodes, so a CRLF
+ * document would render differently from the same document in LF.
+ * Markdown treats CRLF, CR and LF as equivalent line endings, so
+ * canonicalizing to LF is lossless for rendering.
+ *
+ * @param source markdown text in any line-ending convention.
+ * @returns the same text with every line ending converted to `\n`.
+ */
+export function normalizeMarkdownSource(source: string): string {
+  return source.replace(/\r\n?/g, '\n');
+}
+
+/**
  * Parses the YAML front matter block at the start of a document.
  *
  * @param text markdown source.

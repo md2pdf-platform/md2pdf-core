@@ -60,6 +60,17 @@ describe('renderMermaidSvg', () => {
     }
   }, 60000);
 
+  it('renders identical svg for LF and CRLF source', async () => {
+    const lf = 'flowchart LR\n  a --> b\n  b --> c';
+    const crlf = lf.replace(/\n/g, '\r\n');
+    const [a, b] = await Promise.all([
+      renderMermaidSvg(lf),
+      renderMermaidSvg(crlf),
+    ]);
+    expect(a.ok && b.ok).toBe(true);
+    if (a.ok && b.ok) expect(b.svg).toBe(a.svg);
+  }, 60000);
+
   it('renders gantt identically regardless of the ambient timezone', async () => {
     const code = 'gantt\n  title T\n  section S\n  Task :a, 2024-01-01, 30d';
     const before = process.env.TZ;

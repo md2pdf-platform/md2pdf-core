@@ -23,7 +23,12 @@ export { remarkAlertTitle } from './plugins/alertTitle';
 export { rehypeSourceLine } from './plugins/sourceline';
 
 // Front matter and document metadata helpers.
-export { extractFrontMatter, resolveDocumentTitle, toFileName } from './meta';
+export {
+  extractFrontMatter,
+  normalizeMarkdownSource,
+  resolveDocumentTitle,
+  toFileName,
+} from './meta';
 
 // Page setup model and @page CSS builders.
 export {

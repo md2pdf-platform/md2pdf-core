@@ -410,4 +410,15 @@ describe('renderMarkdown', () => {
     expect(result.title).toBe('My Doc');
     expect(result.lang).toBe('ru');
   });
+
+  it('renders CRLF input identically to LF', async () => {
+    const lf = '# T\n\npara `x` and\n\n```mermaid\nflowchart LR\n  a --> b\n```\n';
+    const crlf = lf.replace(/\n/g, '\r\n');
+    const [a, b] = await Promise.all([
+      renderMarkdown(lf),
+      renderMarkdown(crlf),
+    ]);
+    expect(b.html).toBe(a.html);
+    expect(b.title).toBe(a.title);
+  }, 60000);
 });
