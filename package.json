@@ -1,6 +1,6 @@
 {
   "name": "@overklassniy/md2pdf-core",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Isomorphic Markdown dialect and document pipeline shared by the md2pdf web app and CLI",
   "keywords": [
     "markdown",
