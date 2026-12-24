@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">md2pdf-core — shared Markdown pipeline for the md2pdf platform</title>
+  <desc id="desc">Light editorial hero: the md2pdf-core name and description on the left with an import snippet, and on the right a pipeline diagram showing a Markdown document flowing through the core modules into md2pdf-web and md2pdf-cli.</desc>
+
+  <rect width="1200" height="380" rx="28" fill="#f6f3ec"/>
+
+  <!-- Title block -->
+  <g id="title-block">
+    <text x="64" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2.5" fill="#6a6fdc">SHARED MARKDOWN PIPELINE</text>
+    <text x="64" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="58" font-weight="700" fill="#20242b">md2pdf-core</text>
+    <text x="64" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" fill="#454b55">The Markdown dialect and render pipeline shared by</text>
+    <text x="64" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" fill="#454b55">md2pdf-web and md2pdf-cli — golden-tested parity.</text>
+  </g>
+
+  <!-- Import chip -->
+  <g id="import-chip">
+    <rect x="64" y="252" width="580" height="92" rx="12" fill="#ffffff" stroke="#e4ddcd"/>
+    <text x="88" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#20242b">import {</text>
+    <text x="112" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#20242b">  renderMarkdown,</text>
+    <text x="88" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#6a6fdc">} from '@overklassniy/md2pdf-core';</text>
+  </g>
+
+  <!-- Pipeline diagram -->
+  <g id="pipeline">
+    <!-- source document -->
+    <rect x="700" y="176" width="88" height="42" rx="10" fill="#ffffff" stroke="#d8d2c4"/>
+    <text x="744" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#4b5260">report.md</text>
+
+    <!-- source -> core edge -->
+    <line x1="790" y1="197" x2="828" y2="197" stroke="#6a6fdc" stroke-width="1.8"/>
+    <path d="M828 197 L816 191 L816 203 Z" fill="#6a6fdc"/>
+
+    <!-- core module card -->
+    <rect x="830" y="92" width="186" height="210" rx="14" fill="#20242b"/>
+    <text x="848" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#f6f3ec">md2pdf-core</text>
+    <rect x="846" y="140" width="154" height="30" rx="8" fill="#2d323c" stroke="#3d434e"/>
+    <text x="860" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#c9cede">remark / rehype</text>
+    <rect x="846" y="176" width="154" height="30" rx="8" fill="#2d323c" stroke="#3d434e"/>
+    <text x="860" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#c9cede">renderMarkdown</text>
+    <rect x="846" y="212" width="154" height="30" rx="8" fill="#2d323c" stroke="#3d434e"/>
+    <text x="860" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#c9cede">page CSS · @page</text>
+    <rect x="846" y="248" width="154" height="30" rx="8" fill="#2d323c" stroke="#3d434e"/>
+    <text x="860" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#c9cede">mermaid · katex</text>
+
+    <!-- core -> consumers edges -->
+    <line x1="1016" y1="160" x2="1044" y2="160" stroke="#6a6fdc" stroke-width="1.8"/>
+    <path d="M1044 160 L1032 154 L1032 166 Z" fill="#6a6fdc"/>
+    <line x1="1016" y1="258" x2="1044" y2="258" stroke="#6a6fdc" stroke-width="1.8"/>
+    <path d="M1044 258 L1032 252 L1032 264 Z" fill="#6a6fdc"/>
+
+    <!-- consumers -->
+    <rect x="1046" y="140" width="94" height="40" rx="10" fill="#ffffff" stroke="#d8d2c4"/>
+    <text x="1093" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#20242b">md2pdf-web</text>
+    <rect x="1046" y="238" width="94" height="40" rx="10" fill="#ffffff" stroke="#d8d2c4"/>
+    <text x="1093" y="263" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#20242b">md2pdf-cli</text>
+
+    <text x="1093" y="318" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#6a6fdc">golden-tested</text>
+  </g>
+</svg>
